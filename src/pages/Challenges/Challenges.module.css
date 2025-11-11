@@ -1,0 +1,12 @@
+.mainHeader {
+    width: 80%;
+    max-width: 40rem;
+    margin: 3rem auto;
+}
+
+.mainHeader h1 {
+    font-family: 'Quicksand', sans-serif;
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+    color: #84b0fc;
+}

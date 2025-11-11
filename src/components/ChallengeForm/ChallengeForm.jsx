@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { addChallenge } from '../redux/features/challenges/challengeSlice'
+import { addChallenge } from '../../redux/features/challenges/challengeSlice'
 import { nanoid } from "nanoid";
+
+// styles import
+import classes from './ChallengeForm.module.css';
 
 const ChallengeForm = () => {
   const [text, setText] = useState('');
@@ -23,17 +26,17 @@ const ChallengeForm = () => {
   }
 
   return (
-    <form id="new-challenge" onSubmit={handleSubmit}>
+    <form className={classes.newChallenge} onSubmit={handleSubmit}>
       <input
-        id="challenge-title"
+        className={classes.challengeTitle}
         type="text"
         value={text}
         onChange={(event) => setText(event.target.value)}
         placeholder="Add new challenge"
       />
-      <button id="addchallenge-button" type="submit">Add Challenge</button>
+      <button className={classes.addChallengeButton} type="submit">Add Challenge</button>
     </form>
   );
 }
 
-export default ChallengeForm
+export default ChallengeForm;
