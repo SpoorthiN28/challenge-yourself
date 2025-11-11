@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
-import cityImg from '../assets/city.jpg';
-import heroImg from '../assets/hero.png';
-import PageContent from '../components/PageContent';
+import cityImg from '../../assets/city.jpg';
+import heroImg from '../../assets/hero.png';
+import PageContent from '../../components/PageContent/PageContent';
+
+// Importing CSS module
+import classes from './Welcome.module.css';
 
 
 export default function WelcomePage() {
@@ -18,10 +21,10 @@ export default function WelcomePage() {
 
   return (
     <PageContent>
-      <header id="welcome-header">
-        <motion.div id="welcome-header-content" style={{ scale: scaleText, y: yText }}>
+      <header className={classes.welcomeHeader}>
+        <motion.div className={classes.welcomeHeaderContent} style={{ scale: scaleText, y: yText }}>
           <h1>Ready for a challenge?</h1>
-          <Link id="cta-link" to="/challenges">
+          <Link className={classes.ctaLink} to="/challenges">
             Get Started
           </Link>
         </motion.div>
@@ -29,24 +32,24 @@ export default function WelcomePage() {
           style={{ opacity: opacityCity, y: yCity }}
           src={cityImg}
           alt="A city skyline touched by sunlight"
-          id="city-image"
+          className={classes.cityImage}
         />
         <motion.img
           style={{ opacity: opacityHero, y: yHero }}
           src={heroImg}
           alt="A superhero wearing a cape"
-          id="hero-image"
+          className={classes.heroImage}
         />
       </header>
-      <main id="welcome-content">
-        <section>
+      <main className={classes.welcomeContent}>
+        < section >
           <h2>There&apos;s never been a better time.</h2>
           <p>
             With our platform, you can set, track, and conquer challenges at
             your own pace. Whether it&apos;s personal growth, professional
             achievements, or just for fun, we&apos;ve got you covered.
           </p>
-        </section>
+        </section >
 
         <section>
           <h2>Why Challenge Yourself?</h2>
@@ -56,7 +59,7 @@ export default function WelcomePage() {
             everyone has untapped potential, waiting to be unlocked.
           </p>
         </section>
-      </main>
-    </PageContent>
+      </main >
+    </PageContent >
   );
 }

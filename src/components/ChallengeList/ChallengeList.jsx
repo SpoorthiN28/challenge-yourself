@@ -1,6 +1,9 @@
 import { useState } from "react";
-import { deleteChallenge, editChallenge, setSearchFilter, setStatusFilter, toggleComplete } from "../redux/features/challenges/challengeSlice";
+import { deleteChallenge, editChallenge, setSearchFilter, setStatusFilter, toggleComplete } from "../../redux/features/challenges/challengeSlice";
 import { useDispatch, useSelector } from "react-redux";
+
+// styles import
+import classes from './ChallengeList.module.css';
 
 const ChallengeList = () => {
   const { filter, challenges } = useSelector((state) => state.challenges)
@@ -32,7 +35,7 @@ const ChallengeList = () => {
     <div>
       <div>
         <input
-          id="search-challenge"
+          className={classes.searchChallenge}
           type="text"
           placeholder="Search challenge"
           value={filter.search}
@@ -43,14 +46,14 @@ const ChallengeList = () => {
 
 
 
-      <ul id="challenge-list">
-        <div id="tabs">
+      <ul className={classes.challengeList}>
+        <div className={classes.tabs}>
           {
             ['all', 'completed', 'pending'].map((status, index) => (
               <li key={index}>
                 <button
                   onClick={() => dispatch(setStatusFilter(status))}
-                  id={(filter.status === status ? "tabs-button" : 'tabs-inactive')}
+                  className={(filter.status === status ? classes.tabsButton : classes.tabsInactive)}
                 >
                   {status.charAt(0).toUpperCase() + status.slice(1)}
                 </button>
@@ -63,8 +66,8 @@ const ChallengeList = () => {
         {filteredChallenge.length === 0 && <p>No challenges found.</p>}
         {
           filteredChallenge.map(challenge => (
-            <li key={challenge.id} id="check-list">
-              <div id="check-box">
+            <li key={challenge.id} className={classes.checkList}>
+              <div className={classes.checkBox}>
                 <input
                   type="checkbox"
                   checked={challenge.completed}
@@ -74,23 +77,23 @@ const ChallengeList = () => {
                   editId === challenge.id ? (
                     <input type="text" value={editText} onChange={(event) => setEditText(event.target.value)} />
                   ) : (
-                    <span id={challenge.completed ? 'challenge-complete' : ''}>{challenge.text}</span>
+                    <span className={challenge.completed ? classes.challengeComplete : ''}>{challenge.text}</span>
                   )
                 }
               </div>
 
-              <div id='challenge-buttons'>
+              <div className={classes.challengeButtons}>
                 {
                   editId === challenge.id ? (
                     <button
-                      id="save-button"
+                      className={classes.saveButton}
                       onClick={() => handleSave(challenge.id)}
                     >
                       Save
                     </button>
                   ) : (
                     <button
-                      id="edit-button"
+                      className={classes.editButton}
                       onClick={() => handleEdit(challenge.id, challenge.text)}
                     >
                       Edit
@@ -98,7 +101,7 @@ const ChallengeList = () => {
                   )
                 }
                 <button
-                  id="delete-button"
+                  className={classes.deleteButton}
                   onClick={() => dispatch(deleteChallenge(challenge.id))}
                 >
                   Delete
