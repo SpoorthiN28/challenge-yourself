@@ -78,17 +78,58 @@
         overflow-x: hidden;
     }
 
+    .welcomeHeader {
+        margin-bottom: -8rem;
+    }
+
     .welcomeHeaderContent h1 {
-        font-size: 30px;
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .cityImage {
+        height: 80%;
     }
 
     .heroImage {
-        left: 18%;
+        left: 20%;
+        top: 30%;
+    }
+
+    .ctaLink {
+        font-size: 0.6rem;
+    }
+
+    .welcomeContent h2 {
+        font-size: 1.2rem;
+    }
+
+    .welcomeContent p {
+        font-size: 0.7rem;
+        text-align: justify;
+        margin-top: -1rem;
     }
 }
 
 @media (max-width: 1024px) and (min-width: 601px) {
+    .welcomeHeaderContent h1 {
+        font-size: 2.5rem;
+    }
+
     .heroImage {
         left: 20%;
+    }
+
+    .ctaLink {
+        font-size: 0.8rem;
+    }
+
+    .welcomeContent h2 {
+        font-size: 1.5rem;
+    }
+
+    .welcomeContent p {
+        font-size: 0.9rem;
+        text-align: justify;
     }
 }

@@ -43,9 +43,6 @@ const ChallengeList = () => {
         />
       </div>
 
-
-
-
       <ul className={classes.challengeList}>
         <div className={classes.tabs}>
           {
